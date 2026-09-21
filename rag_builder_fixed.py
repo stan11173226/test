@@ -13,7 +13,7 @@ from tqdm import tqdm
 import torch
 import logging
 from datetime import datetime
-from typing import List
+from typing import List, Tuple
 import pickle
 import re
 
@@ -97,7 +97,7 @@ class SuperRAGBuilder:
                 return False
         return True
     
-    def extract_url_from_content(self, content: str) -> tuple[List[str], str]:
+    def extract_url_from_content(self, content: str) -> Tuple[List[str], str]:
         """從文件內容中提取所有網址並移除網址行 - 支援多個URL"""
         lines = content.split('\n')
         urls_set = set()  # 改用集合自動去重
@@ -253,7 +253,7 @@ class SuperRAGBuilder:
             embeddings = HuggingFaceEmbeddings(
                 model_name=self.MODELS_CONFIG['embedding']['local_dir'],
                 model_kwargs={'device': self.device},
-                encode_kwargs={'normalize_embedings': True, 'batch_size': 128}
+                encode_kwargs={'normalize_embeddings': True, 'batch_size': 128}
             )
             print("✅ 嵌入模型初始化完成")
         except Exception as e:
